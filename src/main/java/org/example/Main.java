@@ -6,6 +6,7 @@ import org.example.parkinglot.model.*;
 import org.example.tictactoe.*;
 
 import java.util.List;
+import java.util.Scanner;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -33,7 +34,8 @@ public class Main {
 
 
         Board board = new Board(3);
-        List<IPlayer> playerList = List.of(new HumanPlayer("Jeevan", Symbol.O), new HumanPlayer("Priya", Symbol.X));
+        Scanner s = new Scanner(System.in);
+        List<IPlayer> playerList = List.of(new HumanPlayer("Jeevan", Symbol.O,s), new ComputerPlayer(Symbol.X));
 
         Game game = new Game(board, playerList);
 

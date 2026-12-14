@@ -4,35 +4,45 @@ import java.util.Arrays;
 
 public class Board {
     private Symbol[][] grid = null;
-    int n;
-    int noOfSymbolFilled = 0;
+    private final int n;
+    private int noOfSymbolFilled = 0;
 
     public Board(int n) {
         this.n = n;
         grid = new Symbol[n][n];
-        for(int i=0;i<n;i++){
-            Arrays.fill(grid[i], Symbol.N);
-        }
+    }
+
+    public int getN() {
+        return n;
+    }
+
+    public Symbol[][] getGrid() {
+        return grid;
     }
 
     public void printBoard(){
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
-                System.out.print(grid[i][j]);
+                if(grid[i][j] == null){
+                    System.out.print("- ");
+                }
+                else{
+                    System.out.print(grid[i][j] + " ");
+                }
             }
             System.out.println();
         }
     }
 
     boolean isValidMove(Position p){
-        if(p.x >= n || p.x < 0) return false;
-        if(p.y >= n || p.y < 0) return false;
+        if(p.getX() >= n || p.getX() < 0) return false;
+        if(p.getY() >= n || p.getY() < 0) return false;
 
-        return grid[p.x][p.y] == Symbol.N;
+        return grid[p.getX()][p.getY()] == null;
     }
 
     void place(Position p, Symbol s){
-        grid[p.x][p.y] = s;
+        grid[p.getX()][p.getY()] = s;
         noOfSymbolFilled++;
     }
 

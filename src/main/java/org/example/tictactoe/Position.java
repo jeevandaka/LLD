@@ -1,8 +1,8 @@
 package org.example.tictactoe;
 
 public class Position {
-    int x;
-    int y;
+    private final int x;
+    private final int y;
 
     public Position(int x, int y) {
         this.x = x;

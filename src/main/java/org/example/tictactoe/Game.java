@@ -9,7 +9,6 @@ public class Game {
     private GameStatus status = GameStatus.IN_PROCESS;
     private int turn = 0;
     private IPlayer winner;
-    Scanner scanner = new Scanner(System.in);
 
     public Game(Board board, List<IPlayer> playerList) {
         this.board = board;
@@ -27,7 +26,7 @@ public class Game {
     public void play(){
         while(true){
             IPlayer p = playerList.get(turn);
-            Position position = p.choosePosition(board,scanner);
+            Position position = p.choosePosition(board);
             if(!board.isValidMove(position)){
                 System.out.println("Please enter correct x and y ");
                 continue;
@@ -43,7 +42,7 @@ public class Game {
                 status = GameStatus.DRAW;
                 return;
             }
-            turn = (turn+1)%2;
+            turn = (turn+1)%playerList.size();
         }
     }
 }
