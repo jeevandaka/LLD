@@ -16,10 +16,6 @@ public class Board {
         return n;
     }
 
-    public Symbol[][] getGrid() {
-        return grid;
-    }
-
     public void printBoard(){
         for(int i=0;i<n;i++){
             for(int j=0;j<n;j++){
@@ -44,6 +40,10 @@ public class Board {
     void place(Position p, Symbol s){
         grid[p.getX()][p.getY()] = s;
         noOfSymbolFilled++;
+    }
+
+    boolean isPositionAvailable(int i, int j){
+        return grid[i][j] == null;
     }
 
     boolean isWinningMove(Position p, Symbol s){

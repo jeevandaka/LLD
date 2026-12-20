@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public interface IPlayer {
     String getName();
-    Symbol getSymbol();
+    Symbol symbol();
     Position choosePosition(Board board);
 
 

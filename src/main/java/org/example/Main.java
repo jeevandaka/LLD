@@ -1,10 +1,12 @@
 package org.example;
 
-import org.example.parkinglot.HourlyPricing;
-import org.example.parkinglot.ParkingLot;
-import org.example.parkinglot.model.*;
+import org.example.librarymanagment.FinePerDay;
+import org.example.librarymanagment.LibraryManager;
+import org.example.librarymanagment.model.*;
 import org.example.tictactoe.*;
 
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 
@@ -33,15 +35,53 @@ public class Main {
         /* ******************************************* tic-tac-toi *****************************/
 
 
-        Board board = new Board(3);
-        Scanner s = new Scanner(System.in);
-        List<IPlayer> playerList = List.of(new HumanPlayer("Jeevan", Symbol.O,s), new ComputerPlayer(Symbol.X));
+//        Board board = new Board(3);
+//        Scanner s = new Scanner(System.in);
+//        List<IPlayer> playerList = List.of(new HumanPlayer("Jeevan", Symbol.O,s), new ComputerPlayer(Symbol.X));
+//
+//        Game game = new Game(board, playerList);
+//
+//        game.play();
+//
+//        if(game.getStatus() == GameStatus.WON) System.out.println("Game Status : " + game.getStatus() + "\nPlayer : " + game.getWinner().getName() + " " + game.getWinner().symbol());
+//        else System.out.println("Game Status : " + game.getStatus());
 
-        Game game = new Game(board, playerList);
+        /* ******************************************* library management *****************************/
 
-        game.play();
+        Book b1 = new Book("Clean Code","Clean","Clean");
+        Book b2 = new Book("Jeevan","Jeevan","Life");
+        Book b3 = new Book("Computer","Jeevan", "Computer");
 
-        if(game.getStatus() == GameStatus.WON) System.out.println("Game Status : " + game.getStatus() + "\nPlayer : " + game.getWinner().getName() + " " + game.getWinner().getSymbol());
-        else System.out.println("Game Status : " + game.getStatus());
+        LibraryManager libraryManager = new LibraryManager();
+        libraryManager.addBook(b1);
+        libraryManager.addBookCopy(b1,new BookCopy(1,b1, BookCopyStatus.AVAILABLE));
+        libraryManager.addBookCopy(b1,new BookCopy(2,b1, BookCopyStatus.AVAILABLE));
+        libraryManager.addBookCopy(b1,new BookCopy(3,b1, BookCopyStatus.AVAILABLE));
+        libraryManager.addBook(b2);
+        libraryManager.addBookCopy(b2,new BookCopy(1,b2, BookCopyStatus.AVAILABLE));
+        libraryManager.addBookCopy(b2,new BookCopy(2,b2, BookCopyStatus.AVAILABLE));
+        libraryManager.addBookCopy(b2,new BookCopy(3,b2, BookCopyStatus.AVAILABLE));
+        libraryManager.addBook(b3);
+        libraryManager.addBookCopy(b3,new BookCopy(1,b3, BookCopyStatus.AVAILABLE));
+        libraryManager.addBookCopy(b3,new BookCopy(2,b3, BookCopyStatus.AVAILABLE));
+
+        Member m1 = new Member(1,"jeevan",5);
+        Member m2 = new Member(2,"priya",3);
+
+        Receipt r1 = libraryManager.borrowBook(m1,b1, LocalDateTime.of(2026, 12, 1, 14, 30));
+        Receipt r2 = libraryManager.borrowBook(m1,b1, LocalDateTime.now());
+        Receipt r3 = libraryManager.borrowBook(m1,b1,LocalDateTime.now());
+        Receipt r4 = libraryManager.borrowBook(m1,b1,LocalDateTime.now());
+        libraryManager.returnBook(r1.getBookCopy(), LocalDateTime.now(),new FinePerDay());
+
+        Receipt r5 = libraryManager.borrowBook(m2,b3,LocalDateTime.now());
+        Receipt r6 = libraryManager.borrowBook(m1,b3,LocalDateTime.now());
+
+        Receipt r7 = libraryManager.borrowBook(m2,b3,LocalDateTime.now());
+        Receipt r8 = libraryManager.borrowBook(m1,b1,LocalDateTime.now());
+
+        System.out.println("No of books can m1 borrow " + m1.noOfBooksCanBorrow());
+        System.out.println("No of books can m2 borrow " + m2.noOfBooksCanBorrow());
+
     }
 }

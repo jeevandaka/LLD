@@ -1,7 +1,6 @@
 package org.example.tictactoe;
 
 import java.util.List;
-import java.util.Scanner;
 
 public class Game {
     private final Board board;
@@ -31,9 +30,9 @@ public class Game {
                 System.out.println("Please enter correct x and y ");
                 continue;
             }
-            board.place(position,p.getSymbol());
+            board.place(position,p.symbol());
 
-            if(board.isWinningMove(position,p.getSymbol())){
+            if(board.isWinningMove(position,p.symbol())){
                 status = GameStatus.WON;
                 winner = p;
                 return;

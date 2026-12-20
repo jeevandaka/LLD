@@ -19,7 +19,7 @@ public class HumanPlayer implements IPlayer{
     }
 
     @Override
-    public Symbol getSymbol() {
+    public Symbol symbol() {
         return symbol;
     }
 
